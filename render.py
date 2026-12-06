@@ -172,7 +172,7 @@ CONTINENTS = {
 }
 
 # numbered story markers on the map (lon, lat)
-MARKERS = [(62, 30), (56, 26), (118, 26)]
+MARKERS = [(62, 30), (30, 50), (-97, 31)]
 
 
 def draw_map(cv, x0, y0, w, h):
@@ -254,7 +254,7 @@ def layout(data):
     # ---- world map strip ------------------------------------------------
     draw_map(cv, 30, 498, 964, 78)
     cv.text(30, 584, "WHERE THE DAY HAPPENED:  1 REKO DIQ  -  "
-            "2 HORMUZ  -  3 FUJIAN", 2, INK)
+            "2 KYIV  -  3 FORT HOOD", 2, INK)
     cv.hline(30, 602, W - 60, INK, 2)
 
     # ---- the day in brief (full-width one-liners) ----------------------
@@ -262,7 +262,7 @@ def layout(data):
     y = 632
     tag_colors = {"AMERICAS": RED, "EUROPE": BLUE, "MID EAST": RED,
                   "ASIA": BLUE, "AFRICA": RED, "OCEANIA": BLUE,
-                  "MARKETS": RED}
+                  "MARKETS": RED, "SPORT": BLUE}
     for item in data["brief"]:
         tag = item["tag"]
         color = tag_colors.get(tag, INK)
